@@ -1,88 +1,81 @@
-# Software Engineering 1 Final Project
+# MyShelfie Networked Board Game
 
-This repository contains the final project for the Software Engineering 1 course at Politecnico di Milano. The project implements a networked digital version of the MyShelfie board game in Java, featuring a text-based user interface (TUI) and Java RMI for client–server communication.
+Final project for the Software Engineering course at Politecnico di Milano. The project implements a networked version of the MyShelfie board game with an RMI client-server architecture and a terminal UI, developed in Java. The repository contains the source code, the executables and the project documentation.
 
 ---
 
 ## Overview
 
-The goal of this project was to develop a distributed implementation of the MyShelfie board game, focusing on correct game rules, turn management, and resilience to client disconnections. The application runs in the terminal using ANSI colors to render the TUI, allowing players to interact with the game board and their personal shelves.
+The goal of this project was to develop a distributed implementation of the MyShelfie board game, focusing on correct game rules, turn management and resilience to client disconnections. The application follows the Model-View-Controller pattern, with Java RMI for the communication between the server and the clients.
+
+The game runs in the terminal, using ANSI colors to render the board and the personal shelves, and the game model reaches 91% line coverage with JUnit tests.
 
 ---
 
 ## Project Structure
 
-- `MyShelfie/src/main/java/`: Contains the main Java source code.
-  - `CONTROLLER/`: Contains controller classes that manage game logic and coordinate interactions between model and view.
-  - `Distributed/`: Contains classes related to the distributed architecture and Java RMI communication.
-  - `Errors/`: Contains custom error and exception handling classes.
-  - `Listeners/`: Contains listener interfaces and classes used for event handling.
-  - `MODEL/`: Contains the core game domain model.
-  - `VIEW/`: Contains the TUI components responsible for rendering the game state in the terminal.
-  - `App.java`: Entry point for running the application.
-  - `AppClient.java`: Entry point for starting the client application.
-  - `AppServer.java`: Entry point for starting the server application.
-- `MyShelfie/src/main/resources/`: Contains additional resources used by the application.
-  - `personal_goals.json`: Configuration file defining the personal goal cards used in the game.
-- `MyShelfie/src/test/java/`: Contains test classes for validating the behavior of the application.
-  - `CONTROLLER/`: Tests for controller classes.
-  - `MODEL/`: Tests for the game domain model.
-  - `VIEW/`: Tests for the TUI components.
-- `Deliverables/`: Contains the project documentation and game-related material.
-  - `Rulebook.pdf`: Official game rules used as reference for the implementation.
-  - `JavaDoc/`: Generated Javadoc API documentation for the project.
-  - `SequenceDiagrams/`: Sequence diagrams describing interactions between system components.
-  - `UML/`: UML diagrams illustrating the system architecture and design.
-  - `TestCoverage.png`: Image showing the test coverage results for the codebase.
-  - `MyShelfieClient.jar`: Executable JAR for the game client.
-  - `MyShelfieServer.jar`: Executable JAR for the game server.
+- `MyShelfie/`: Contains the source code and the tests.
+  - `src/main/java/`: Contains the Java source code.
+    - `MODEL/`: Contains the game domain model.
+    - `CONTROLLER/`: Contains the classes that manage the game logic and coordinate the model and the view.
+    - `VIEW/`: Contains the TUI that renders the game state in the terminal.
+    - `Distributed/`: Contains the distributed architecture and the Java RMI communication.
+    - `Listeners/` and `Errors/`: Contain the event listeners and the custom exceptions.
+    - `App.java`, `AppClient.java` and `AppServer.java`: Entry points of the application, the client and the server.
+  - `src/main/resources/PersonalGoals.json`: Defines the personal goal cards.
+  - `test/java/`: Contains the JUnit tests of the model, the controller and the view.
+- `Deliverables/`: Contains the project documentation and the executables.
+  - `MyShelfieServer.jar` and `MyShelfieClient.jar`: Executables of the server and the client.
+  - `UML/` and `SequenceDiagrams/`: UML class diagrams and sequence diagrams.
+  - `JavaDoc/`: Generated Javadoc documentation.
+  - `TestCoverage.png`: Test coverage results.
+  - `Rulebook.pdf`: Official game rules.
+- `pom.xml`: Maven configuration.
 
 ---
 
-## How to Run the Project
+## How to Run
 
-The application is distributed as two separate JAR files: one for the server and one for the client.
+1. On the server machine, run `java -jar Deliverables/MyShelfieServer.jar` and enter the IP address where the server will be reachable on port 1068.
+2. On each client machine, run `java -jar Deliverables/MyShelfieClient.jar`.
+3. Enter the server IP address to join the game.
 
-1. Open a terminal on the machine that will act as the server.
-2. Run the server JAR: java `-jar MyShelfieServer.jar`.
-3. Enter the IP address where the server will be reachable on port 1068.
-4. On each client machine, open a terminal and run: java `-jar MyShelfieClient.jar`.
-5. Enter the server IP address to connect to the game.
-
-To fully enjoy the TUI, the terminal should support ANSI escape codes; otherwise, the interface will fall back to plain text with slot names.
+The TUI works best in a terminal that supports ANSI escape codes; otherwise, it falls back to plain text with slot names.
 
 ---
 
 ## Documentation
 
-- [JavaDoc API documentation](Deliverables/JavaDoc)
-- [Sequence diagrams](Deliverables/SequenceDiagrams)
 - [UML diagrams](Deliverables/UML)
-- [Game Rules](Deliverables/Rulebook.pdf)
-- [Test coverage report image](Deliverables/TestCoverage.png)
+- [Sequence diagrams](Deliverables/SequenceDiagrams)
+- [Javadoc](Deliverables/JavaDoc)
+- [Test coverage](Deliverables/TestCoverage.png)
+- [Game rules](Deliverables/Rulebook.pdf)
 
 ---
 
 ## Technologies
 
 - Java
-- Text-based User Interface (TUI) with ANSI colors
 - Java RMI
+- JUnit
+- Maven
 
 ---
 
 ## License
 
-This project is released under the MIT License.
+This project is released under the [MIT License](LICENSE).
 
 ---
 
 ## Notes
 
-This project was developed as part of the final assignment for the Software Engineering course at Politecnico di Milano. The code and documentation are provided for educational purposes and to demonstrate the implementation of a networked board game with a TUI and RMI-based architecture.
+This project was developed as part of the Software Engineering course at Politecnico di Milano. The code and documentation are provided for educational purposes.
 
 ---
 
 ## Acknowledgements
 
-This repository was forked from the original project developed in collaboration with [Rubin Ronchieri Byrd](https://github.com/RubV18), [Gabriele Proverbio](https://github.com/GabrieleProverbio) and [Alessio Tagab](https://github.com/alessiotagab).
+This project was developed in collaboration with [Rubin Ronchieri Byrd](https://github.com/RubV18), [Gabriele Proverbio](https://github.com/GabrieleProverbio) and [Alessio Tagab](https://github.com/alessiotagab). This repository is a fork of the [original team repository](https://github.com/RubV18/ing-sw-2023-ronchieri-proverbio-tagab-pazienza).  
+MyShelfie is a board game by Cranio Creations.
