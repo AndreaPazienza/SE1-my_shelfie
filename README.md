@@ -21,13 +21,13 @@ The game runs in the terminal, using ANSI colors to render the board and the per
     - `VIEW/`: Contains the TUI that renders the game state in the terminal.
     - `Distributed/`: Contains the distributed architecture and the Java RMI communication.
     - `Listeners/` and `Errors/`: Contain the event listeners and the custom exceptions.
-    - `App.java`, `AppClient.java` and `AppServer.java`: Entry points of the application, the client and the server.
-  - `src/main/resources/PersonalGoals.json`: Defines the personal goal cards.
+    - `App.java`, `AppClient.java` and `AppServer.java`: Start the application, the client and the server.
+  - `src/main/resources/PersonalGoals.json`: Personal goal cards of the game.
   - `test/java/`: Contains the JUnit tests of the model, the controller and the view.
 - `Deliverables/`: Contains the project documentation and the executables.
   - `MyShelfieServer.jar` and `MyShelfieClient.jar`: Executables of the server and the client.
-  - `UML/` and `SequenceDiagrams/`: UML class diagrams and sequence diagrams.
-  - `JavaDoc/`: Generated Javadoc documentation.
+  - `UML/` and `SequenceDiagrams/`: Contain the UML class diagrams and the sequence diagrams.
+  - `JavaDoc/`: Contains the generated Javadoc documentation.
   - `TestCoverage.png`: Test coverage results.
   - `Rulebook.pdf`: Official game rules.
 - `pom.xml`: Maven configuration.
